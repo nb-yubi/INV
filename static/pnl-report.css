@@ -1,0 +1,359 @@
+/* ==========================================================================
+   File: static/pnl-report.css
+   Màn hình Báo Cáo Lời Lỗ Cổ Phiếu (docs/2.baocaoloilocophieu.md)
+   Kế thừa token & component nền từ ledger.css
+   ========================================================================== */
+
+/* --- Điều hướng đang chọn --- */
+.rail__link.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+.rail__link.is-active:hover { background: var(--primary-container); color: var(--on-primary); }
+.rail__link.is-active span { opacity: 0.85; }
+
+/* --- Tỷ lệ mã có lãi (rail) --- */
+.winrate {
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--r);
+  background: var(--surface-low);
+}
+
+.winrate__value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--success);
+  margin: 2px 0 8px;
+}
+
+.winrate__bar {
+  display: flex;
+  height: 8px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--surface-container);
+}
+
+#rail-win-bar { background: var(--success); transition: width var(--t-enter); }
+#rail-loss-bar { background: var(--error); transition: width var(--t-enter); }
+
+.winrate__note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--on-surface-variant);
+}
+
+/* --- Tiêu đề trang --- */
+.page-head__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.page-head__actions .btn { text-decoration: none; }
+
+/* --- Hàng phân tích --- */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.panel__hint { font-size: 11px; color: var(--on-surface-variant); }
+
+/* --- Biểu đồ thanh ngang --- */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.chart__row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 122px;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart__ticker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart__track {
+  position: relative;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--surface-low);
+  overflow: hidden;
+}
+
+.chart__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 9999px;
+  min-width: 2px;
+  transition: width var(--t-enter);
+}
+
+.chart__bar--pos { background: linear-gradient(90deg, #137333, #3aa862); }
+.chart__bar--neg { background: linear-gradient(90deg, #9c1414, #d95c5c); }
+.chart__bar--zero { background: var(--outline-variant); }
+
+.chart__val {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart__val.pos { color: var(--success); }
+.chart__val.neg { color: var(--error); }
+.chart__val.muted { color: var(--on-surface-variant); }
+
+.chart__empty {
+  padding: 28px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+
+/* --- Thẻ chỉ số hiệu suất --- */
+.highlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  padding: 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--r);
+  background: var(--surface-low);
+}
+
+.highlight + .highlight { margin-top: 8px; }
+
+.highlight--best {
+  border-color: rgba(19, 115, 51, 0.32);
+  background: var(--success-container);
+}
+
+.highlight--worst {
+  border-color: rgba(186, 26, 26, 0.26);
+  background: var(--error-container);
+}
+
+.highlight__label {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.highlight__ticker {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--on-surface);
+}
+
+.highlight__val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.highlight--best .highlight__val { color: var(--on-success-container); }
+.highlight--worst .highlight__val { color: var(--on-error-container); }
+
+.highlight-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.highlight-stats div {
+  padding: 10px 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--r);
+  background: var(--surface-lowest);
+}
+
+.highlight-stats dt {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  color: var(--on-surface-variant);
+}
+
+.highlight-stats dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+/* --- Bảng báo cáo --- */
+.pnl-table { min-width: 1120px; }
+.pnl-table tbody td { vertical-align: middle; }
+
+.cell-ticker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ticker-toggle {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--r-xs);
+  background: var(--surface-lowest);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.ticker-toggle:hover { background: var(--surface-container); color: var(--on-surface); border-color: var(--outline); }
+
+.ticker-toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t-fast);
+}
+
+.ticker-toggle.is-open svg { transform: rotate(90deg); }
+
+.cell-ticker__text { display: flex; flex-direction: column; line-height: 16px; min-width: 0; }
+.cell-ticker__text b {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--on-surface);
+}
+.cell-ticker__text .sub { font-size: 10px; color: var(--on-surface-variant); }
+
+.ticker-row.is-open { background: var(--surface-low); }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-pill i { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; }
+.status-pill--open { background: var(--success-container); color: var(--on-success-container); }
+.status-pill--closed { background: var(--surface-container); color: var(--on-surface-variant); }
+
+.qty-cell { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+.qty-cell .sub { display: block; font-size: 10px; color: var(--on-surface-variant); }
+
+.price-cell { cursor: pointer; }
+.price-cell:hover { text-decoration: underline dotted; }
+
+.cell-num .sub { display: block; font-size: 10px; color: var(--on-surface-variant); }
+
+/* --- Dòng chi tiết mở rộng --- */
+.detail-row td { padding: 0 !important; background: var(--surface-low); border-bottom: 1px solid var(--outline-variant); }
+
+.tx-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px 16px 12px 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tx-list li {
+  display: grid;
+  grid-template-columns: 92px 78px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+
+.tx-list .tx-date { font-family: var(--font-mono); font-size: 11px; }
+
+.tx-list .tx-action {
+  display: inline-flex;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+.tx-list .tx-action[data-act="Mua"] { background: #eaf1f6; color: var(--cat-cp); }
+.tx-list .tx-action[data-act="Bán"] { background: var(--warning-container); color: var(--on-warning-container); }
+.tx-list .tx-action[data-act="Nhận lãi"] { background: var(--success-container); color: var(--on-success-container); }
+
+.tx-list .tx-detail { font-family: var(--font-mono); font-size: 11px; }
+.tx-list .tx-total { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--on-surface); white-space: nowrap; }
+
+/* --- Nhập giá tại chỗ (dùng chung ledger.css) --- */
+.gia-nhap { display: flex; gap: 4px; justify-content: flex-end; }
+.gia-nhap input {
+  width: 92px; height: 26px; padding: 0 6px;
+  font-family: var(--font-mono); font-size: 11px; text-align: right;
+  border: 1px solid var(--primary); border-radius: var(--r-xs);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .analysis-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .chart { max-height: none; }
+  .chart__row { grid-template-columns: 52px minmax(0, 1fr) 104px; gap: 8px; }
+  .chart__val { font-size: 11px; }
+  .highlight-stats { grid-template-columns: 1fr; }
+  .page-head__actions { width: 100%; }
+  .page-head__actions .btn { width: 100%; }
+  .tx-list { padding-left: 16px; }
+  .tx-list li { grid-template-columns: 1fr auto; gap: 4px 10px; }
+  .tx-list .tx-detail { grid-column: 1 / -1; }
+}

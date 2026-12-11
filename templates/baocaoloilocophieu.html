@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo Cáo Lời Lỗ Cổ Phiếu — Sổ Đầu Tư</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Commissioner:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/flatpickr.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='ledger.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='pnl-report.css') }}">
+</head>
+<body>
+
+<!-- Bộ icon dùng chung -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wallet" viewBox="0 0 24 24">
+    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+  </symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24">
+    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+    <polyline points="16 7 22 7 22 13"/>
+  </symbol>
+  <symbol id="i-target" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>
+  </symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24">
+    <circle cx="8" cy="8" r="6"/>
+    <path d="M18.09 10.37A6 6 0 1 1 10.34 18"/>
+    <path d="M7 6h1v4"/>
+    <path d="m16.71 13.88.7.71-2.82 2.82"/>
+  </symbol>
+  <symbol id="i-back" viewBox="0 0 24 24">
+    <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24">
+    <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/>
+    <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>
+  </symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ============ THANH ĐIỀU HƯỚNG TRÁI ============ -->
+  <aside class="rail" id="category-rail" aria-label="Điều hướng báo cáo">
+    <div class="rail__head">
+      <span class="rail__mark" aria-hidden="true">SĐ</span>
+      <div>
+        <div class="rail__name">Sổ Đầu Tư</div>
+        <div class="rail__sub">Báo cáo lời lỗ CP</div>
+      </div>
+      <button class="rail__close" id="rail-close" type="button" aria-label="Đóng thanh điều hướng">×</button>
+    </div>
+
+    <nav class="rail__group">
+      <div class="rail__label">Màn hình</div>
+      <a class="rail__link" href="{{ url_for('sodautu.trang_chu') }}">Sổ giao dịch <span aria-hidden="true">→</span></a>
+      <a class="rail__link is-active" href="{{ url_for('sodautu.bao_cao_loi_lo') }}" aria-current="page">Báo cáo lời lỗ CP</a>
+      <a class="rail__link" href="{{ url_for('cash.trang_chu') }}">Quản lý dòng tiền <span aria-hidden="true">→</span></a>
+      <a class="rail__link" href="{{ url_for('chitieu.trang_chu') }}">Quản lý chi tiêu <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <nav class="rail__group" id="status-filter" aria-label="Lọc theo trạng thái vị thế">
+      <div class="rail__label">Trạng thái vị thế</div>
+      <button class="rail__item is-active" type="button" data-status="">
+        <span>Tất cả mã</span><span class="rail__count" data-count="all">0</span>
+      </button>
+      <button class="rail__item" type="button" data-status="open">
+        <span>Đang nắm giữ</span><span class="rail__count" data-count="open">0</span>
+      </button>
+      <button class="rail__item" type="button" data-status="closed">
+        <span>Đã chốt lời / lỗ</span><span class="rail__count" data-count="closed">0</span>
+      </button>
+    </nav>
+
+    <div class="winrate">
+      <div class="rail__label">Tỷ lệ mã có lãi</div>
+      <div class="winrate__value" id="rail-win-rate">0%</div>
+      <div class="winrate__bar" role="img" aria-label="Tỷ lệ mã có lãi so với mã lỗ">
+        <span id="rail-win-bar"></span><span id="rail-loss-bar"></span>
+      </div>
+      <p class="winrate__note">Đã trừ phí giao dịch &amp; thuế bán 0,1%.</p>
+    </div>
+  </aside>
+  <div class="rail-overlay" id="rail-overlay"></div>
+
+  <!-- ============ VÙNG LÀM VIỆC ============ -->
+  <div class="body">
+
+    <header class="topbar">
+      <button class="topbar__toggle" id="mobile-rail-toggle" type="button" aria-label="Mở thanh điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar__brand">
+        <span class="topbar__mark" aria-hidden="true">SĐ</span>
+        <span>Báo cáo lời lỗ CP</span>
+      </div>
+      <div class="topbar__spacer"></div>
+      <span class="topbar__date mono" id="hom-nay"></span>
+    </header>
+
+    <main class="main">
+
+      <div class="page-head">
+        <div>
+          <h1>Báo cáo lời lỗ cổ phiếu</h1>
+          <p class="page-sub">Gom nhóm theo mã, tính giá vốn trung bình, phí &amp; thuế, lãi/lỗ đã chốt và mục tiêu.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--ghost" href="{{ url_for('sodautu.trang_chu') }}">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"></use></svg>Về sổ giao dịch
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 thẻ KPI -->
+      <section class="kpi-grid">
+        <article class="kpi kpi--primary">
+          <div class="kpi__head">
+            <div class="kpi__label">Tổng vốn đã mua</div>
+            <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-wallet"></use></svg></span>
+          </div>
+          <div class="kpi__value" id="kpi-buy-cost">0 ₫</div>
+          <div class="kpi__meta" id="kpi-buy-cost-meta">Chưa có lệnh mua</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi__head">
+            <div class="kpi__label">Lãi / Lỗ đã chốt</div>
+            <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-trending"></use></svg></span>
+          </div>
+          <div class="kpi__value" id="kpi-realized">0 ₫</div>
+          <div class="kpi__meta" id="kpi-realized-meta">Cổ tức &amp; lệnh bán</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi__head">
+            <div class="kpi__label">Kỳ vọng đang nắm giữ</div>
+            <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"></use></svg></span>
+          </div>
+          <div class="kpi__value" id="kpi-target">0 ₫</div>
+          <div class="kpi__meta" id="kpi-target-meta">Theo giá bán mục tiêu</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi__head">
+            <div class="kpi__label">Tổng phí &amp; thuế</div>
+            <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-coins"></use></svg></span>
+          </div>
+          <div class="kpi__value" id="kpi-fees">0 ₫</div>
+          <div class="kpi__meta" id="kpi-fees-meta">Toàn bộ lệnh cổ phiếu</div>
+        </article>
+      </section>
+
+      <!-- Hàng phân tích trực quan -->
+      <section class="analysis-grid">
+        <article class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Lời / Lỗ theo từng mã</h2>
+            <span class="panel__hint" id="chart-hint">Sắp xếp giảm dần theo lời / lỗ ròng</span>
+          </div>
+          <div class="panel__body">
+            <div class="chart" id="pnl-bar-chart"></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Chỉ số hiệu suất</h2>
+          </div>
+          <div class="panel__body">
+            <div class="highlight highlight--best">
+              <span class="highlight__label">Mã hiệu quả nhất</span>
+              <span class="highlight__ticker" id="highlight-best-ticker">—</span>
+              <span class="highlight__val" id="highlight-best-val">—</span>
+            </div>
+            <div class="highlight highlight--worst">
+              <span class="highlight__label">Mã cần theo dõi / lỗ</span>
+              <span class="highlight__ticker" id="highlight-worst-ticker">—</span>
+              <span class="highlight__val" id="highlight-worst-val">—</span>
+            </div>
+            <dl class="highlight-stats">
+              <div>
+                <dt>Tổng số giao dịch CP</dt>
+                <dd id="highlight-tx-count">0</dd>
+              </div>
+              <div>
+                <dt>Tỷ lệ mã thắng</dt>
+                <dd id="highlight-win-pct">0%</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- Bảng thống kê chi tiết -->
+      <section class="panel">
+        <div class="toolbar">
+          <div class="search">
+            <span class="search__icon" aria-hidden="true">⌕</span>
+            <input type="search" id="report-search" placeholder="Tìm theo mã cổ phiếu (FPT, HPG, VCB…)" autocomplete="off">
+          </div>
+          <div class="filters">
+            <select id="report-sort" aria-label="Sắp xếp báo cáo">
+              <option value="pnl-desc">Lời cao nhất trước</option>
+              <option value="pnl-asc">Lỗ / Thấp nhất trước</option>
+              <option value="cost-desc">Vốn đầu tư lớn nhất</option>
+              <option value="ticker-asc">Theo mã A–Z</option>
+            </select>
+            <div class="date-range">
+              <label for="rep-date-from">Từ</label>
+              <input type="text" id="rep-date-from" placeholder="YYYY/MM/DD" autocomplete="off" size="10">
+              <label for="rep-date-to">Đến</label>
+              <input type="text" id="rep-date-to" placeholder="YYYY/MM/DD" autocomplete="off" size="10">
+              <button class="icon-btn icon-btn--sm" type="button" id="rep-date-clear" title="Xóa khoảng ngày">×</button>
+            </div>
+            <button class="btn btn--ghost btn--sm" type="button" id="refresh-prices-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg>Làm mới giá
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger pnl-table" id="report-table">
+            <colgroup>
+              <col style="width:120px">
+              <col style="width:96px">
+              <col style="width:104px">
+              <col style="width:108px">
+              <col style="width:132px">
+              <col style="width:108px">
+              <col style="width:142px">
+              <col style="width:100px">
+              <col style="width:128px">
+              <col style="width:92px">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Mã CP</th>
+                <th>Trạng thái</th>
+                <th class="ta-r">SL mua / bán</th>
+                <th class="ta-r">Giá vốn TB</th>
+                <th class="ta-r">Giá hiện tại</th>
+                <th class="ta-r">Giá bán / MT</th>
+                <th class="ta-r">Tổng chênh lệch</th>
+                <th class="ta-r">Phí &amp; Thuế</th>
+                <th class="ta-r">Lời / Lỗ ròng</th>
+                <th class="ta-r">Hiệu suất</th>
+              </tr>
+            </thead>
+            <tbody id="report-tbody"></tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td colspan="6">Tổng chênh lệch các mã đang lọc</td>
+                <td class="ta-r mono" id="report-total-spread">0 ₫</td>
+                <td colspan="3"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span id="report-count">0 mã</span>
+          <span class="muted" id="report-price-note"></span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+<script>
+  window.PNL_GOC = "{{ url_for('sodautu.trang_chu') }}";
+</script>
+<script src="{{ url_for('static', filename='vendor/flatpickr.min.js') }}"></script>
+<script src="{{ url_for('static', filename='pnl-report.js') }}"></script>
+</body>
+</html>

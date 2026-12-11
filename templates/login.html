@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập — Sổ Đầu Tư</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Commissioner:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="page-auth">
+<main class="auth">
+
+  <section class="auth__brand">
+    <div class="brand__mark" aria-hidden="true">SĐ</div>
+    <p class="brand__eyebrow">Sổ đầu tư</p>
+    <h1 class="brand__title">Ghi chép tài sản, rõ ràng từng đồng.</h1>
+    <p class="brand__desc">
+      Hợp nhất cổ phiếu, tiết kiệm, chứng chỉ quỹ và tài khoản tự động sinh lời
+      vào một cuốn sổ duy nhất.
+    </p>
+    <ul class="brand__chips">
+      <li>Cổ phiếu</li>
+      <li>Tiết kiệm</li>
+      <li>Chứng chỉ quỹ</li>
+      <li>Tự động sinh lời</li>
+    </ul>
+    <p class="brand__foot">Dữ liệu lưu trên Supabase · chỉ tài khoản của bạn truy cập được.</p>
+  </section>
+
+  <section class="auth__form">
+    <div class="form__head">
+      <h2>Đăng nhập</h2>
+      <p>Dùng tài khoản trong bảng <span class="mono">login</span> để tiếp tục.</p>
+    </div>
+
+    {% if error %}
+      <div class="alert alert--error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form class="form" method="post" action="{{ url_for('login') }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="field">
+        <label for="taikhoan">Tài khoản</label>
+        <input
+          id="taikhoan" name="taikhoan" type="text"
+          value="{{ taikhoan }}" placeholder="vd: pb.ngocbich"
+          autocomplete="username" autocapitalize="none" spellcheck="false"
+          required autofocus>
+      </div>
+
+      <div class="field">
+        <div class="field__row">
+          <label for="matma">Mật mã</label>
+          <button type="button" class="link-btn" data-toggle-password="matma"
+                  aria-controls="matma" aria-pressed="false">Hiện</button>
+        </div>
+        <input
+          id="matma" name="matma" type="password"
+          placeholder="••••••••"
+          autocomplete="current-password" required>
+      </div>
+
+      <button class="btn btn--primary btn--block" type="submit">Đăng nhập</button>
+    </form>
+
+    <p class="form__note">Phiên đăng nhập được giữ 12 giờ trên thiết bị này.</p>
+  </section>
+
+</main>
+
+<script>
+  document.querySelectorAll("[data-toggle-password]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.dataset.togglePassword);
+      if (!input) return;
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Ẩn" : "Hiện";
+      btn.setAttribute("aria-pressed", String(show));
+      input.focus();
+    });
+  });
+</script>
+</body>
+</html>

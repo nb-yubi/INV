@@ -1,0 +1,100 @@
+# Lịch sử trao đổi & thay đổi
+
+Thư mục này ghi lại **mọi yêu cầu** của người dùng và **kết quả đã làm**, để sau này tra cứu lại
+mà không phải đọc lại toàn bộ hội thoại.
+
+## Quy ước
+
+**Mỗi yêu cầu = một tệp riêng.** Không gộp nhiều yêu cầu vào một tệp.
+
+```
+docs/lich_su/YYYY-MM-DD_NN_<slug-ngan-gon>.md
+```
+
+- `YYYY-MM-DD` — ngày yêu cầu
+- `NN` — số thứ tự trong ngày (01, 02, 03…)
+- `<slug>` — mô tả ngắn, không dấu, nối bằng `-`
+
+Ví dụ: `2026-12-10_04_chinh-mau-nut-dang-nhap.md`
+
+**Với yêu cầu điều chỉnh UI, tệp ghi nhận bắt buộc có 2 phần đối chiếu:**
+
+1. **Nội dung hiện tại** — trạng thái *trước* khi sửa (chép nguyên đoạn mã/CSS cũ).
+2. **Nội dung sau khi sửa** — trạng thái *sau* khi sửa (chép nguyên đoạn mã/CSS mới).
+
+Kèm ảnh chụp nếu cần (`docs/lich_su/anh/`).
+
+## Mẫu ghi nhận
+
+```markdown
+# <Tiêu đề ngắn>
+
+- **Thời gian:** YYYY-MM-DD HH:MM
+- **Loại:** Kiểm tra / Sửa lỗi / UI mới / Điều chỉnh UI / Dữ liệu / Tài liệu
+- **Tệp liên quan:** `đường/dẫn/tệp`
+- **Trạng thái:** Hoàn tất / Một phần / Chờ người dùng
+
+## Yêu cầu (nguyên văn)
+
+> ...
+
+## 1. Nội dung hiện tại (trước khi sửa)
+
+...
+
+## 2. Nội dung sau khi sửa
+
+...
+
+## 3. Thay đổi chi tiết
+
+| Hạng mục | Trước | Sau |
+|---|---|---|
+| ... | ... | ... |
+
+## 4. Kiểm chứng
+
+...
+
+## 5. Ghi chú / việc còn lại
+
+...
+```
+
+## Cách tra cứu
+
+- Xem **mục lục** bên dưới để tìm theo ngày.
+- Tìm theo từ khoá:
+
+```powershell
+cd D:\00.NB\INV
+Select-String -Path docs\lich_su\*.md -Pattern "đăng nhập" | Select-Object Path,LineNumber,Line
+```
+
+- Chỉ xem các lần sửa UI:
+
+```powershell
+Select-String -Path docs\lich_su\*.md -Pattern "Loại:\*\* Điều chỉnh UI|UI mới"
+```
+
+## Mục lục
+
+| # | Thời gian | Nội dung | Tệp |
+|---|---|---|---|
+| 1 | 2026-12-09 10:30 | Kiểm tra `db_connection.py` có kết nối được Supabase | [01](2026-12-09_01_kiem-tra-ket-noi-supabase.md) |
+| 2 | 2026-12-09 10:50 | Chuyển sang chạy bằng Python trong thư mục dự án | [02](2026-12-09_02_chay-bang-wpy64-trong-du-an.md) |
+| 3 | 2026-12-09 11:00 | Sửa lỗi in tiếng Việt (UnicodeEncodeError cp950) | [03](2026-12-09_03_sua-loi-utf8-console.md) |
+| 4 | 2026-12-09 11:20 | **UI mới:** màn hình đăng nhập + logic kiểm tra đăng nhập | [04](2026-12-09_04_ui-dang-nhap.md) |
+| 5 | 2026-12-09 11:30 | Hướng dẫn chạy lệnh ở đâu | [05](2026-12-09_05_huong-dan-chay-lenh.md) |
+| 6 | 2026-12-10 14:45 | Đọc `docs/Cau_truc_table.md` + đối chiếu schema với DB thật | [06](2026-12-10_01_doc-cau-truc-table-va-doi-chieu-db.md) |
+| 7 | 2026-12-10 15:00 | Bỏ bảng `TAIKHOAN` khỏi phạm vi dự án | [07](2026-12-10_02_bo-pham-vi-taikhoan.md) |
+| 8 | 2026-12-10 15:04 | Lập hệ thống ghi nhận lịch sử trao đổi | [08](2026-12-10_03_lap-lich-su-trao-doi.md) |
+| 9 | 2026-12-10 15:12 | Thêm quy tắc ghi nhận lịch sử vào `AGENTS.md` | [09](2026-12-10_04_them-quy-tac-ghi-nhan.md) |
+| 10 | 2026-12-10 15:35 | **UI mới:** màn hình Sổ Đầu Tư — Quản Lý Danh Mục (Supabase) | [10](2026-12-10_05_so-dau-tu-quan-ly-danh-muc.md) |
+| 11 | 2026-12-10 15:54 | Sửa "Làm mới giá" không lấy được giá (bỏ vnstock, dùng SSI/VNDirect) | [11](2026-12-10_06_sua-loi-lam-moi-gia.md) |
+| 12 | 2026-12-11 09:10 | **UI mới:** màn hình Báo Cáo Lời Lỗ Cổ Phiếu | [12](2026-12-11_01_ui-bao-cao-loi-lo-co-phieu.md) |
+| 13 | 2026-12-11 09:35 | **UI mới:** màn hình Quản Lý Chi Tiêu (+ đồng bộ Sổ đầu tư) | [13](2026-12-11_02_ui-quan-ly-chi-tieu.md) |
+| 14 | 2026-12-11 09:55 | **UI mới:** màn hình Quản Lý Dòng Tiền & Tiền Mặt (+ đồng bộ Chi tiêu) | [14](2026-12-11_03_ui-quan-ly-dong-tien.md) |
+
+> Các mục 1–7 được ghi bổ sung vào ngày 2026-12-10; giờ là thời điểm ước lượng theo
+> thời gian tạo/sửa tệp và log máy chủ, vì lúc đó chưa bật ghi nhận.
