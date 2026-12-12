@@ -1,0 +1,160 @@
+/* ==========================================================================
+   File: static/theme.css
+   Bộ chọn giao diện: "Sáng" (Cool Mineral Slate) và "Tối" (dark theo DESIGN.md).
+   ========================================================================== */
+
+:root { color-scheme: light; }
+
+/* ------------------------------ Bảng màu tối ------------------------------ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #a1cced;
+  --primary-container: #1b4965;
+  --on-primary: #00344e;
+  --on-primary-container: #c9e6ff;
+
+  --secondary: #6fd8c8;
+  --secondary-container: #30a193;
+  --on-secondary-container: #d3f5ef;
+
+  --success: #7bdc9d;
+  --success-container: rgba(123, 220, 157, 0.16);
+  --on-success-container: #a9e6c0;
+  --warning: #f0bd81;
+  --warning-container: rgba(240, 189, 129, 0.16);
+  --on-warning-container: #f3d3a9;
+  --error: #ffb4ab;
+  --error-container: rgba(255, 180, 171, 0.14);
+  --on-error-container: #ffdad6;
+
+  --surface: #101415;
+  --surface-lowest: #171b1c;
+  --surface-low: #1b1f21;
+  --surface-container: #24282a;
+  --on-surface: #e0e3e5;
+  --on-surface-variant: #c1c7ce;
+  --outline: #8b9198;
+  --outline-variant: #41474d;
+
+  --cat-cp: #a1cced;
+  --cat-tk: #6fd8c8;
+  --cat-ccq: #bdb2f2;
+  --cat-td: #f0bd81;
+  --cat-tm: #a6b0b8;
+}
+
+/* --------------------------- Nút chọn giao diện --------------------------- */
+.page-head__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.theme-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--r-sm);
+  background: var(--surface-lowest);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.theme-pick:focus-within { border-color: var(--primary); }
+
+.theme-pick .icon { font-size: 15px; }
+
+.theme-pick select {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* -------------------- Điều chỉnh màu cố định cho chế độ tối -------------------- */
+:root[data-theme="dark"] .kpi--primary {
+  background: linear-gradient(160deg, var(--primary-container), #12303f 70%);
+}
+
+:root[data-theme="dark"] .kpi--primary .kpi__value--pos { color: #8cf5e4; }
+
+:root[data-theme="dark"] .badge-cat[data-cat] { background: rgba(255, 255, 255, 0.07); }
+
+:root[data-theme="dark"] table.ledger tbody td { border-bottom-color: var(--outline-variant); }
+
+:root[data-theme="dark"] .tinh-toan {
+  background: rgba(48, 161, 147, 0.16);
+  border-color: rgba(111, 216, 200, 0.35);
+  color: #bfeee7;
+}
+
+/* Giao diện chi tiêu / dòng tiền / báo cáo: badge và chip nền sáng */
+:root[data-theme="dark"] .cat-badge[data-cat],
+:root[data-theme="dark"] .group-pill[data-group] {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+:root[data-theme="dark"] .cat-badge[data-cat] i { background: currentColor; opacity: 0.7; }
+
+:root[data-theme="dark"] .chip {
+  background: var(--surface-container);
+  border-color: var(--outline-variant);
+  color: var(--on-surface);
+}
+
+:root[data-theme="dark"] .chip:hover { background: var(--surface-low); }
+
+:root[data-theme="dark"] .flow-badge[data-flow] {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+:root[data-theme="dark"] .tx-list .tx-action[data-act] {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+/* Lịch flatpickr */
+:root[data-theme="dark"] .flatpickr-calendar,
+:root[data-theme="dark"] .flatpickr-months .flatpickr-month,
+:root[data-theme="dark"] .flatpickr-weekdays {
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  fill: var(--on-surface);
+}
+
+:root[data-theme="dark"] .flatpickr-current-month .flatpickr-monthDropdown-months,
+:root[data-theme="dark"] .flatpickr-current-month input.cur-year {
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+}
+
+:root[data-theme="dark"] .flatpickr-weekday { color: var(--on-surface-variant); }
+
+:root[data-theme="dark"] .flatpickr-day {
+  color: var(--on-surface);
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .flatpickr-day.prevMonthDay,
+:root[data-theme="dark"] .flatpickr-day.nextMonthDay { color: var(--on-surface-variant); opacity: 0.45; }
+
+:root[data-theme="dark"] .flatpickr-day.selected,
+:root[data-theme="dark"] .flatpickr-day.selected:hover { color: var(--on-primary); }
+
+:root[data-theme="dark"] .flatpickr-day:hover { background: var(--surface-container); }
+
+:root[data-theme="dark"] .flatpickr-calendar:before,
+:root[data-theme="dark"] .flatpickr-calendar:after { border-bottom-color: var(--surface-lowest); }
+
+@media (max-width: 720px) {
+  .page-head__actions { width: 100%; }
+  .theme-pick { flex: 1 1 100%; justify-content: center; }
+}

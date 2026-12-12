@@ -193,7 +193,7 @@
             </div>
             <div class="field">
               <label for="cf-amount">Số tiền (VNĐ)</label>
-              <input id="cf-amount" type="number" min="1000" step="1000" placeholder="0">
+              <input id="cf-amount" type="text" inputmode="numeric" data-so="1" data-thap-phan="0" placeholder="0">
             </div>
             <div class="field">
               <label for="cf-note">Ghi chú</label>
@@ -325,6 +325,7 @@
   window.CASH_SO_DAU_TU = "{{ url_for('sodautu.trang_chu') }}";
 </script>
 <script src="{{ url_for('static', filename='vendor/flatpickr.min.js') }}"></script>
+<script src="{{ url_for('static', filename='number-input.js') }}"></script>
 <script src="{{ url_for('static', filename='cashflow.js') }}"></script>
 </body>
 </html>

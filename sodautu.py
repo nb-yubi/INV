@@ -29,7 +29,7 @@ BANG_GIA = "stock_market_prices"
 KENH = ["Cổ phiếu", "Tiết kiệm", "Chứng chỉ quỹ", "Tự động sinh lời", "Tiền mặt"]
 
 HANH_DONG = {
-    "Cổ phiếu": ["Mua", "Bán", "Nhận lãi"],
+    "Cổ phiếu": ["Mua", "Bán", "Cổ tức"],
     "Tiết kiệm": ["Gửi mới", "Rút gốc", "Nhận lãi"],
     "Chứng chỉ quỹ": ["Mua", "Bán", "Nhận lãi"],
     "Tự động sinh lời": ["Nạp tiền", "Rút tiền", "Nhận lãi", "Tái đầu tư"],
@@ -102,6 +102,12 @@ def _chuan_hoa_doc(row: dict) -> dict:
         ket_qua[cot] = so if cot == "ref_price" else (so or 0.0)
     if not co_use_cash():
         ket_qua["use_cash"] = False
+    # Cổ phiếu: "Nhận lãi" chính là cổ tức -> hiển thị thành hành động "Cổ tức".
+    if ket_qua.get("category") == "Cổ phiếu" and ket_qua.get("action") == "Nhận lãi":
+        ket_qua["action"] = "Cổ tức"
+        mo_ta = ket_qua.get("detail_summary") or ""
+        if mo_ta.startswith("Nhận lãi"):
+            ket_qua["detail_summary"] = "Cổ tức tiền mặt" + mo_ta[len("Nhận lãi"):]
     return ket_qua
 
 
@@ -143,6 +149,11 @@ def _tao_mo_ta(row: dict) -> str:
         )
 
     if act == "Nhận lãi":
+        if cat == "Cổ phiếu":
+            so_luong = _so(row.get("quantity")) or 0
+            if so_luong > 0 and not (_so(row.get("total_amount")) or 0):
+                return _gop(f"Cổ tức cổ phiếu {_tien(so_luong)} CP")
+            return _gop("Cổ tức tiền mặt", f"{_tien(row['total_amount'] or 0)} ₫")
         return _gop("Nhận lãi", f"{_tien(row['total_amount'] or 0)} ₫", row.get("institution_name"))
 
     if cat == "Tiết kiệm":
@@ -209,7 +220,9 @@ def chuan_bi_ghi(d: dict) -> dict:
         "id": (d.get("id") or "").strip() or str(uuid.uuid4()),
         "tx_date": ngay_chuan,
         "category": cat,
-        "action": act,
+        # DB chỉ nhận 'Nhận lãi': cổ tức cổ phiếu lưu cùng nhóm này,
+        # phân biệt bằng quantity (cổ tức cổ phiếu) và total_amount (tiền mặt).
+        "action": "Nhận lãi" if act == "Cổ tức" else act,
         "asset": asset,
         "quantity": None,
         "unit_price": None,
@@ -259,7 +272,17 @@ def chuan_bi_ghi(d: dict) -> dict:
                 ref_price=_so(d.get("ref_price")),
                 total_amount=tong,
             )
-        else:  # Nhận lãi (cổ tức / lãi quỹ)
+        elif act == "Cổ tức":
+            # Cổ tức tiền mặt (total_amount) hoặc cổ tức bằng cổ phiếu (quantity).
+            qty = _so(d.get("quantity")) or 0
+            tong = _so(d.get("total_amount")) or 0
+            if qty <= 0 and tong <= 0:
+                raise ValueError("Nhập số tiền cổ tức hoặc số lượng cổ phiếu được nhận.")
+            if tong > 0:
+                row["total_amount"] = tong
+            else:
+                row.update(quantity=qty, total_amount=0.0)
+        else:  # Nhận lãi (lãi quỹ)
             row["total_amount"] = _so(d.get("total_amount")) or 0
 
     # --- Nhóm Tiết kiệm: amount do người dùng nhập ---

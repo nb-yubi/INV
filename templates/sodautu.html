@@ -10,11 +10,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Commissioner:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='vendor/flatpickr.min.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='ledger.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+<script>
+  try { if (localStorage.getItem('giao-dien') === 'toi') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) { /* bỏ qua */ }
+</script>
 </head>
 <body>
 
 <!-- Bộ icon dùng chung (SVG nét mảnh, không cần thư viện ngoài) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-theme" viewBox="0 0 24 24">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+  </symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24">
     <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
     <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
@@ -125,7 +132,16 @@
           <h1>Sổ đầu tư</h1>
           <p class="page-sub">Ghi nhận giao dịch trên 5 kênh tài sản, tính theo giá thị trường.</p>
         </div>
-        <button class="btn btn--primary" id="toggle-add-btn" type="button">+ Thêm giao dịch</button>
+        <div class="page-head__actions">
+          <label class="theme-pick" title="Chọn màu giao diện">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-theme"></use></svg>
+            <select class="theme-select" aria-label="Màu giao diện">
+              <option value="sang">Sáng</option>
+              <option value="toi">Tối</option>
+            </select>
+          </label>
+          <button class="btn btn--primary" id="toggle-add-btn" type="button" hidden>+ Thêm giao dịch</button>
+        </div>
       </div>
 
       <!-- 4 thẻ KPI -->
@@ -303,6 +319,8 @@
   window.LEDGER_GOC = "{{ url_for('sodautu.trang_chu') }}";
 </script>
 <script src="{{ url_for('static', filename='vendor/flatpickr.min.js') }}"></script>
+<script src="{{ url_for('static', filename='number-input.js') }}"></script>
 <script src="{{ url_for('static', filename='ledger.js') }}"></script>
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
 </body>
 </html>

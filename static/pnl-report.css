@@ -327,6 +327,7 @@
 .tx-list .tx-action[data-act="Mua"] { background: #eaf1f6; color: var(--cat-cp); }
 .tx-list .tx-action[data-act="Bán"] { background: var(--warning-container); color: var(--on-warning-container); }
 .tx-list .tx-action[data-act="Nhận lãi"] { background: var(--success-container); color: var(--on-success-container); }
+.tx-list .tx-action[data-act="Cổ tức"] { background: var(--success-container); color: var(--on-success-container); }
 
 .tx-list .tx-detail { font-family: var(--font-mono); font-size: 11px; }
 .tx-list .tx-total { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--on-surface); white-space: nowrap; }

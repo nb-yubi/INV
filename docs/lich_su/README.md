@@ -95,6 +95,13 @@ Select-String -Path docs\lich_su\*.md -Pattern "Loại:\*\* Điều chỉnh UI|U
 | 12 | 2026-12-11 09:10 | **UI mới:** màn hình Báo Cáo Lời Lỗ Cổ Phiếu | [12](2026-12-11_01_ui-bao-cao-loi-lo-co-phieu.md) |
 | 13 | 2026-12-11 09:35 | **UI mới:** màn hình Quản Lý Chi Tiêu (+ đồng bộ Sổ đầu tư) | [13](2026-12-11_02_ui-quan-ly-chi-tieu.md) |
 | 14 | 2026-12-11 09:55 | **UI mới:** màn hình Quản Lý Dòng Tiền & Tiền Mặt (+ đồng bộ Chi tiêu) | [14](2026-12-11_03_ui-quan-ly-dong-tien.md) |
+| 15 | 2026-12-12 10:37 | Định dạng số khi nhập liệu toàn bộ UI + tự in hoa Mã/Tên tài sản khi chọn Cổ phiếu | [15](2026-12-12_01_dinh-dang-so-va-in-hoa-ma-tai-san.md) |
+| 16 | 2026-12-12 10:51 | Kiểm tra form Sửa giao dịch chưa thấy định dạng số (nguyên nhân: JS cũ trong trình duyệt) | [16](2026-12-12_02_kiem-tra-dinh-dang-cac-cot-so.md) |
+| 17 | 2026-12-12 10:56 | Giải thích cột Số tiền (VNĐ) âm khi mua cổ phiếu: đó là dòng tiền ra, không phải lỗ | [17](2026-12-12_03_giai-thich-so-tien-am-khi-mua-co-phieu.md) |
+| 18 | 2026-12-12 11:06 | Ẩn nút “Thêm giao dịch” ở menu Tất cả tài sản; chỉ hiện ở các kênh cụ thể | [18](2026-12-12_04_an-nut-them-giao-dich-o-tat-ca-tai-san.md) |
+| 19 | 2026-12-12 11:12 | Khóa loại đầu tư theo kênh + chặn chuyển menu khi đang thêm giao dịch (có thông báo) | [19](2026-12-12_05_khoa-loai-dau-tu-va-chan-doi-menu.md) |
+| 20 | 2026-12-12 11:24 | Ẩn nút “Làm mới giá” ở các kênh Tiết kiệm, Chứng chỉ quỹ, Tự động sinh lời, Tiền mặt | [20](2026-12-12_06_an-nut-lam-moi-gia-o-kenh-khac.md) |
+| 21 | 2026-12-12 11:39 | Bổ sung chức năng Cổ tức cho kênh Cổ phiếu (tiền mặt & cổ phiếu) | [21](2026-12-12_07_bo-sung-co-tuc-co-phieu.md) |
 
 > Các mục 1–7 được ghi bổ sung vào ngày 2026-12-10; giờ là thời điểm ước lượng theo
 > thời gian tạo/sửa tệp và log máy chủ, vì lúc đó chưa bật ghi nhận.

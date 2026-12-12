@@ -18,6 +18,14 @@ for _stream in (sys.stdout, sys.stderr):
         pass
 
 from supabase import create_client, Client
+from supabase.lib.client_options import SyncClientOptions
+
+# Thời gian chờ tối đa cho 1 truy vấn PostgREST (giây). Mặc định của thư viện là
+# 120 giây — quá lâu, giao diện sẽ đứng ở "Đang lưu…" nếu mạng/DB treo.
+try:
+    _TG_CHO_SUPABASE = int(os.getenv("SUPABASE_TIMEOUT") or 30)
+except ValueError:
+    _TG_CHO_SUPABASE = 30
 
 THU_MUC_GOC = os.path.dirname(os.path.abspath(__file__))
 
@@ -73,7 +81,11 @@ def get_supabase() -> Client:
     """Trả về client Supabase (tạo 1 lần duy nhất, tái sử dụng cho toàn app)."""
     global _client
     if _client is None:
-        _client = create_client(SUPABASE_URL, SUPABASE_KEY)
+        _client = create_client(
+            SUPABASE_URL,
+            SUPABASE_KEY,
+            options=SyncClientOptions(postgrest_client_timeout=_TG_CHO_SUPABASE),
+        )
     return _client
 
 

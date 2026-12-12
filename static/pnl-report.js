@@ -54,6 +54,15 @@
     return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(Math.round(so(n)));
   }
 
+  /* Định dạng số cho ô nhập: dùng helper chung nếu đã tải number-input.js. */
+  function dinhDangSo(n, soLe) {
+    if (n === '' || n === null || n === undefined) return '';
+    if (window.SoDinhDang) return window.SoDinhDang.dinhDang(n, soLe);
+    return new Intl.NumberFormat('vi-VN', {
+      maximumFractionDigits: soLe === 'any' ? 6 : (Number(soLe) || 0)
+    }).format(Number(n));
+  }
+
   function phanTram(n, dau) {
     var s = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 }).format(Math.abs(n));
     return (dau === false ? '' : (n > 0 ? '+' : n < 0 ? '-' : '')) + s + '%';
@@ -135,8 +144,13 @@
           realized += (price - ref) * qty - phi;
           if (!sellRef) sellRef = ref;
         }
-      } else if (r.action === 'Nhận lãi') {
-        realized += so(r.total_amount);
+      } else if (r.action === 'Nhận lãi' || r.action === 'Cổ tức') {
+        // Cổ tức bằng cổ phiếu: quantity > 0, không có tiền -> tăng số lượng nắm giữ.
+        if (r.action === 'Cổ tức' && qty > 0 && so(r.total_amount) === 0) {
+          buyQty += qty;
+        } else {
+          realized += so(r.total_amount);
+        }
       }
     });
 
@@ -386,7 +400,8 @@
 
     var dong = list.map(function (r) {
       var qty = so(r.quantity);
-      var donVi = (r.action === 'Mua' || r.action === 'Bán') ? soGon(qty) + ' CP' : '—';
+      var donVi = (r.action === 'Mua' || r.action === 'Bán') ? soGon(qty) + ' CP'
+        : (r.action === 'Cổ tức' && qty > 0) ? soGon(qty) + ' CP' : '—';
       var gia = so(r.unit_price) ? soGon(r.unit_price) + ' ₫' : '—';
       var phi = so(r.fee_amount) ? soGon(r.fee_amount) + ' ₫' : '—';
       var thanh = so(r.total_amount) ? soGon(r.total_amount) + ' ₫' : '—';
@@ -493,12 +508,14 @@
   function suaGiaTaiCho(span) {
     var ma = span.dataset.gia;
     var p = state.prices[ma] || {};
-    var cu = p.current_price ? String(Math.round(p.current_price)) : '';
+    var cu = p.current_price ? dinhDangSo(Math.round(p.current_price), 0) : '';
     var o = document.createElement('span');
     o.className = 'gia-nhap';
-    o.innerHTML = '<input type="number" step="any" value="' + esc(cu) + '" aria-label="Giá ' + esc(ma) + '">';
+    o.innerHTML = '<input type="text" inputmode="numeric" data-so="1" data-thap-phan="0" value="' + esc(cu) +
+      '" aria-label="Giá ' + esc(ma) + '">';
     span.replaceWith(o);
     var inp = o.querySelector('input');
+    if (window.SoDinhDang) window.SoDinhDang.gan(inp);
     inp.focus();
     inp.select();
 

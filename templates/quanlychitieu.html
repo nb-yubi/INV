@@ -209,7 +209,7 @@
             <form id="budget-form" class="budget-form" autocomplete="off">
               <div class="field">
                 <label for="budget-input">Hạn mức (VNĐ)</label>
-                <input id="budget-input" type="number" min="0" step="1000" placeholder="25.000.000">
+                <input id="budget-input" type="text" inputmode="numeric" data-so="1" data-thap-phan="0" placeholder="25.000.000">
               </div>
               <div class="budget-form__row">
                 <button class="btn btn--primary btn--sm" type="submit">Cập nhật</button>
@@ -336,7 +336,7 @@
         </div>
         <div class="field">
           <label for="ef-amount">Số tiền (VNĐ)</label>
-          <input id="ef-amount" type="number" min="1000" step="1000" placeholder="0">
+          <input id="ef-amount" type="text" inputmode="numeric" data-so="1" data-thap-phan="0" placeholder="0">
         </div>
         <div class="field">
           <label for="ef-note">Ghi chú</label>
@@ -370,6 +370,7 @@
   window.EXPENSE_GOC = "{{ url_for('chitieu.trang_chu') }}";
 </script>
 <script src="{{ url_for('static', filename='vendor/flatpickr.min.js') }}"></script>
+<script src="{{ url_for('static', filename='number-input.js') }}"></script>
 <script src="{{ url_for('static', filename='expense.js') }}"></script>
 </body>
 </html>

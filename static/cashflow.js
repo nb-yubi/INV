@@ -415,6 +415,7 @@
 
     $('#cf-action').addEventListener('change', dongBoCheDo);
     $('#cash-form').addEventListener('submit', guiForm);
+    if (window.SoDinhDang) window.SoDinhDang.ganTatCa($('#cash-form'));
     $$('[data-quick]').forEach(function (b) {
       b.addEventListener('click', function () { datNhanh(b.dataset.quick); });
     });

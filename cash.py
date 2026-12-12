@@ -126,6 +126,9 @@ def _phan_loai(row: dict, meta: dict | None) -> dict | None:
         }
 
     if action == "Nhận lãi":
+        # Cổ tức bằng cổ phiếu: không có tiền về nên không tạo dòng tiền.
+        if not _so(row.get("total_amount")):
+            return None
         return {
             "flow_type": "inflow",
             "flow_label": "Lãi / Cổ tức nhận về",

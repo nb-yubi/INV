@@ -82,6 +82,15 @@
     return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(Math.round(so(n)));
   }
 
+  /* Định dạng số cho ô nhập: dùng helper chung nếu đã tải number-input.js. */
+  function dinhDangSo(n, soLe) {
+    if (n === '' || n === null || n === undefined) return '';
+    if (window.SoDinhDang) return window.SoDinhDang.dinhDang(n, soLe);
+    return new Intl.NumberFormat('vi-VN', {
+      maximumFractionDigits: soLe === 'any' ? 6 : (Number(soLe) || 0)
+    }).format(Number(n));
+  }
+
   function ngayHien(iso) {
     if (!iso) return '—';
     var phan = String(iso).slice(0, 10).split('-');
@@ -309,7 +318,7 @@
 
     $('#budget-month-label').textContent = thangNhan(state.month === 'all' ? key : state.month);
     var inp = $('#budget-input');
-    if (document.activeElement !== inp) inp.value = Math.round(budget);
+    if (document.activeElement !== inp) inp.value = dinhDangSo(Math.round(budget), 0);
     $('#budget-spent').textContent = tien(spent);
 
     var left = budget - spent;
@@ -476,7 +485,7 @@
     $('#ef-group').value = d.tx_group || NHOM_MAC_DINH[d.category] || 'Thiết yếu';
     $('#ef-source').value = d.payment_source;
     $('#ef-title').value = d.title;
-    $('#ef-amount').value = d.amount === '' ? '' : Math.round(so(d.amount));
+    $('#ef-amount').value = d.amount === '' ? '' : dinhDangSo(Math.round(so(d.amount)), 0);
     $('#ef-note').value = d.note || '';
     $('#ef-hint').textContent = '';
     $('#ef-hint').className = 'form-hint';
@@ -619,6 +628,10 @@
     });
     $('#expense-form').addEventListener('submit', luuForm);
     $('#budget-form').addEventListener('submit', luuNganSach);
+    if (window.SoDinhDang) {
+      window.SoDinhDang.ganTatCa($('#expense-form'));
+      window.SoDinhDang.ganTatCa($('#budget-form'));
+    }
 
     $('#ef-category').addEventListener('change', function () {
       var cat = this.value;
