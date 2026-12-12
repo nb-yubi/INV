@@ -704,13 +704,15 @@
 
     html += '<td class="ta-r cell-num">' + esc(lai) + '</td>';
 
-    html += '<td><div class="actions">' +
-      '<button class="icon-btn icon-btn--sm" type="button" data-sua="' + esc(r.id) + '" title="Sửa giao dịch">✎</button>' +
-      '<button class="icon-btn icon-btn--sm" type="button" data-xoa="' + esc(r.id) + '" title="Xóa giao dịch">🗑</button>' +
-      '</div></td>';
+    if (state.cat) {
+      html += '<td><div class="actions">' +
+        '<button class="icon-btn icon-btn--sm" type="button" data-sua="' + esc(r.id) + '" title="Sửa giao dịch">✎</button>' +
+        '<button class="icon-btn icon-btn--sm" type="button" data-xoa="' + esc(r.id) + '" title="Xóa giao dịch">🗑</button>' +
+        '</div></td>';
+    }
     html += '</tr>';
 
-    if (state.editingId === r.id) {
+    if (state.cat && state.editingId === r.id) {
       html += '<tr class="edit-row"><td colspan="9"><div class="edit-card">' +
         '<div class="edit-card__head"><span>Sửa giao dịch</span>' +
         '<button class="icon-btn icon-btn--sm" type="button" data-huy-sua title="Đóng">×</button></div>' +
@@ -740,15 +742,27 @@
     if (!choPhep && !$('#inline-add-panel').hidden) dongFormThem();
   }
 
+  function capNhatCotThaoTac() {
+    var cot = $('#ledger-actions-col');
+    var dau = $('#ledger-actions-header');
+    var chan = $('#ledger-footer-tail');
+    var an = !state.cat;
+    if (cot) cot.style.display = an ? 'none' : '';
+    if (dau) dau.style.display = an ? 'none' : '';
+    if (chan) chan.colSpan = an ? 1 : 2;
+    if (an && state.editingId) state.editingId = null;
+  }
+
   function renderBang() {
     capNhatNutThem();
     capNhatNutGiaMoi();
+    capNhatCotThaoTac();
     var ds = locVaSapXep();
     var tbody = $('#ledger-tbody');
 
     tbody.innerHTML = ds.length
       ? ds.map(dongHTML).join('')
-      : '<tr><td colspan="9" class="empty"><b>Chưa có giao dịch nào</b>Bấm “Thêm giao dịch” hoặc đổi bộ lọc.</td></tr>';
+      : '<tr><td colspan="' + (state.cat ? '9' : '8') + '" class="empty"><b>Chưa có giao dịch nào</b>Bấm “Thêm giao dịch” hoặc đổi bộ lọc.</td></tr>';
 
     var tongTien = 0, tongLech = 0;
     ds.forEach(function (r) { tongTien += tienCoDau(r); tongLech += tongChenhLech(r); });

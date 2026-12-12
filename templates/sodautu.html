@@ -74,10 +74,10 @@
     </div>
 
     <nav class="rail__group" id="rail-categories">
-      <div class="rail__label">Kênh đầu tư</div>
       <button class="rail__item is-active" type="button" data-cat="">
         <span>Tất cả tài sản</span><span class="rail__count" data-count="all">0</span>
       </button>
+      <div class="rail__label">Kênh đầu tư</div>
       <button class="rail__item" type="button" data-cat="Cổ phiếu">
         <span>Cổ phiếu</span><span class="rail__count" data-count="Cổ phiếu">0</span>
       </button>
@@ -90,16 +90,17 @@
       <button class="rail__item" type="button" data-cat="Tự động sinh lời">
         <span>Tự động sinh lời</span><span class="rail__count" data-count="Tự động sinh lời">0</span>
       </button>
+      <div class="rail__label">Thu chi</div>
       <button class="rail__item" type="button" data-cat="Tiền mặt">
         <span>Tiền mặt</span><span class="rail__count" data-count="Tiền mặt">0</span>
       </button>
+      <a class="rail__link" href="{{ url_for('chitieu.trang_chu') }}">Chi tiêu <span aria-hidden="true">↗</span></a>
     </nav>
 
     <div class="rail__group">
-      <div class="rail__label">Báo cáo &amp; quản lý</div>
+      <div class="rail__label">Báo cáo</div>
       <a class="rail__link" href="{{ url_for('sodautu.bao_cao_loi_lo') }}">Báo cáo lời lỗ CP <span aria-hidden="true">↗</span></a>
       <a class="rail__link" href="{{ url_for('cash.trang_chu') }}">Quản lý dòng tiền <span aria-hidden="true">→</span></a>
-      <a class="rail__link" href="{{ url_for('chitieu.trang_chu') }}">Quản lý chi tiêu <span aria-hidden="true">↗</span></a>
     </div>
 
     <div class="rail__alloc">
@@ -265,7 +266,7 @@
               <col style="width:132px">
               <col style="width:124px">
               <col style="width:104px">
-              <col style="width:88px">
+              <col id="ledger-actions-col" style="width:88px">
             </colgroup>
             <thead>
               <tr>
@@ -277,7 +278,7 @@
                 <th class="ta-r">Số tiền (VNĐ)</th>
                 <th class="ta-r">Tổng chênh lệch</th>
                 <th class="ta-r">Lãi / Kỳ vọng</th>
-                <th class="ta-c">Thao tác</th>
+                <th class="ta-c" id="ledger-actions-header">Thao tác</th>
               </tr>
             </thead>
             <tbody id="ledger-tbody"></tbody>
@@ -286,7 +287,7 @@
                 <td colspan="5">Tổng các lệnh đang hiển thị</td>
                 <td class="ta-r mono" id="tong-so-tien">0 ₫</td>
                 <td class="ta-r mono" id="tong-chenh-lech">0 ₫</td>
-                <td colspan="2"></td>
+                <td id="ledger-footer-tail" colspan="2"></td>
               </tr>
             </tfoot>
           </table>

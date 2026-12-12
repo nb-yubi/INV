@@ -102,6 +102,13 @@ Select-String -Path docs\lich_su\*.md -Pattern "Loại:\*\* Điều chỉnh UI|U
 | 19 | 2026-12-12 11:12 | Khóa loại đầu tư theo kênh + chặn chuyển menu khi đang thêm giao dịch (có thông báo) | [19](2026-12-12_05_khoa-loai-dau-tu-va-chan-doi-menu.md) |
 | 20 | 2026-12-12 11:24 | Ẩn nút “Làm mới giá” ở các kênh Tiết kiệm, Chứng chỉ quỹ, Tự động sinh lời, Tiền mặt | [20](2026-12-12_06_an-nut-lam-moi-gia-o-kenh-khac.md) |
 | 21 | 2026-12-12 11:39 | Bổ sung chức năng Cổ tức cho kênh Cổ phiếu (tiền mặt & cổ phiếu) | [21](2026-12-12_07_bo-sung-co-tuc-co-phieu.md) |
+| 22 | 2026-12-12 15:18 | Xác định vị trí tên menu trong các tệp template HTML | [22](2026-12-12_22_xem-ten-menu.md) |
+| 23 | 2026-12-12 15:25 | Di chuyển menu `Tất cả tài sản` lên trên nhãn `Kênh đầu tư` | [23](2026-12-12_23_di-chuyen-tat-ca-tai-san.md) |
+| 24 | 2026-12-12 15:27 | Giao tiếp bằng tiếng Việt trong các yêu cầu tiếp theo | [24](2026-12-12_24_giao-tiep-bang-tieng-viet.md) |
+| 25 | 2026-12-12 15:31 | Bỏ cột Thao tác ở menu `Tất cả tài sản`; giữ cột ở các kênh cụ thể | [25](2026-12-12_25_bo-thao-tac-o-tat-ca-tai-san.md) |
+| 26 | 2026-12-12 15:34 | Bỏ triệt để cột Thao tác khỏi bảng ở menu `Tất cả tài sản` | [26](2026-12-12_26_xoa-triet-de-cot-thao-tac.md) |
+| 27 | 2026-12-12 15:39 | Thêm nhãn `Thu chi` và đặt `Quản lý chi tiêu` sau `Tiền mặt` | [27](2026-12-12_27_them-nhom-thu-chi.md) |
+| 28 | 2026-12-12 15:41 | Đổi menu `Quản lý chi tiêu` thành `Chi tiêu` và nhãn `Báo cáo & quản lý` thành `Báo cáo` | [28](2026-12-12_28_sua-ten-menu-chi-tieu-bao-cao.md) |
 
 > Các mục 1–7 được ghi bổ sung vào ngày 2026-12-10; giờ là thời điểm ước lượng theo
 > thời gian tạo/sửa tệp và log máy chủ, vì lúc đó chưa bật ghi nhận.
